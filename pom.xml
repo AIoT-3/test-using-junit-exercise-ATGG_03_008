@@ -16,6 +16,15 @@
     <maven.compiler.target>21</maven.compiler.target>
   </properties>
 
+  <!--
+    TODO#0-1 junit-bom
+    JUnit BOM (Bill of Materials)은 JUnit 의존성들의 버전을 관리해주는 도구입니다.
+    BOM을 사용하면 개별 JUnit 의존성들의 버전을 명시하지 않아도 되며,
+    모든 JUnit 관련 라이브러리들의 버전 일관성을 보장받을 수 있습니다.
+
+    공식 문서: https://junit.org/junit5/docs/current/user-guide/#dependency-metadata-junit-bom
+  -->
+  
   <dependencyManagement>
     <dependencies>
       <dependency>
@@ -29,11 +38,33 @@
   </dependencyManagement>
 
   <dependencies>
+    
+    <!--
+      TODO#0-2 junit-jupiter 의존성 추가
+      JUnit Jupiter는 JUnit 5에서 테스트와 확장 기능을 작성하기 위한 
+      프로그래밍 모델과 확장 모델의 조합입니다.
+      이 의존성은 테스트 작성을 위한 jupiter-api와 테스트 실행을 위한 jupiter-engine을 포함합니다.
+
+      공식 문서: https://docs.junit.org/current/user-guide/
+    -->
     <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>
       <scope>test</scope>
     </dependency>
+
+    <dependency>
+      <groupId>commons-validator</groupId>
+      <artifactId>commons-validator</artifactId>
+      <version>1.10.0</version>
+    </dependency>
+
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-lang3</artifactId>
+      <version>3.18.0</version>
+    </dependency>
+
   </dependencies>
 
 

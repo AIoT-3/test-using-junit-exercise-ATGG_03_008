@@ -1,7 +1,10 @@
 package com.nhnacademy.member.domain;
 
+import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.validator.routines.EmailValidator;
+
 public class Member {
-    
+
     private final String id;
     private final String password;
     private final String name;
@@ -9,7 +12,12 @@ public class Member {
     private final int age;
 
     public Member(String id, String password, String name, String email, int age) {
-        //TODO#1-1 Member 생성자 구현
+        validateId(id);
+        validatePassword(password);
+        validateName(name);
+        validateEmail(email);
+        validateAge(age);
+
         this.id = id;
         this.password = password;
         this.name = name;
@@ -17,28 +25,61 @@ public class Member {
         this.age = age;
     }
 
+    private void validateId(String id) {
+        if(StringUtils.isEmpty(id)){
+            throw new IllegalArgumentException("아이디는 필수 입력값입니다.");
+        }
+    }
+
+    private void validatePassword(String password) {
+        if (StringUtils.isEmpty(password)) {
+            throw new IllegalArgumentException("비밀번호는 필수 입력값입니다.");
+        }
+
+        // 영문 + 숫자 조합, 8~20자
+        String pattern = "^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d]{8,20}$";
+        if (!password.matches(pattern)) {
+            throw new IllegalArgumentException("비밀번호는 8~20자리의 영문자, 숫자를 포함해야 합니다.");
+        }
+
+    }
+
+    private void validateName(String name) {
+        if (StringUtils.isEmpty(name)) {
+            throw new IllegalArgumentException("이름은 필수 입력값입니다.");
+        }
+    }
+
+    private void validateEmail(String email) {
+        EmailValidator emailValidator = EmailValidator.getInstance();
+        if(!emailValidator.isValid(email)){
+            throw new IllegalArgumentException("올바른 이메일 형식이 아닙니다.");
+        }
+    }
+
+    private void validateAge(int age) {
+        if (age < 0) {
+            throw new IllegalArgumentException("나이는 0보다 작을 수 없습니다.");
+        }
+    }
+
     public String getId() {
-        //TODO#1-2 id를 반환 합니다.
         return id;
     }
 
     public String getPassword() {
-        //TODO#1-3 password를 반환 합니다.
         return password;
     }
 
     public String getName() {
-        //TODO#1-4 이름을 반환 합니다.
         return name;
     }
 
     public String getEmail() {
-        //TODO#1-5 이메일을 반환 합니다.
         return email;
     }
 
     public int getAge() {
-        //TODO#1-6 나이를 반환 합니다.
         return age;
     }
 

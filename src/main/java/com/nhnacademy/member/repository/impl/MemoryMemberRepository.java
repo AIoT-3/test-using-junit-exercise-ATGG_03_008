@@ -15,7 +15,7 @@ public class MemoryMemberRepository implements MemberRepository {
      * 회원 정보를 저장하는 Map 컬렉션
      * Key: 회원 ID (String)
      * Value: Member 객체
-     * TODO#2-1 memberMap 초기화 합니다.
+     * memberMap 초기화 합니다.
      */
     private final Map<String, Member> memberMap = new HashMap<>();
 
@@ -28,7 +28,6 @@ public class MemoryMemberRepository implements MemberRepository {
      */
     @Override
     public Member save(Member member) {
-        //TODO#2-2 구현
         memberMap.put(member.getId(), member);
         return member;
     }
@@ -41,7 +40,6 @@ public class MemoryMemberRepository implements MemberRepository {
      */
     @Override
     public Optional<Member> findById(String id) {
-        //TODO#2-3 구현
         return Optional.ofNullable(memberMap.get(id));
     }
 
@@ -53,7 +51,6 @@ public class MemoryMemberRepository implements MemberRepository {
      */
     @Override
     public Member update(Member member) {
-        //TODO#2-4 구현
         memberMap.put(member.getId(), member);
         return member;
     }
@@ -65,7 +62,6 @@ public class MemoryMemberRepository implements MemberRepository {
      */
     @Override
     public void deleteById(String id) {
-        //TODO#2-5 구현
         memberMap.remove(id);
     }
 
@@ -76,7 +72,6 @@ public class MemoryMemberRepository implements MemberRepository {
      */
     @Override
     public List<Member> findAll() {
-        //TODO#2-6 구현
         return new ArrayList<>(memberMap.values());
     }
 
@@ -88,7 +83,6 @@ public class MemoryMemberRepository implements MemberRepository {
      */
     @Override
     public boolean existsByEmail(String email) {
-        //TODO#2-7 구현
         return memberMap.values().stream()
                 .anyMatch(member -> member.getEmail().equals(email));
     }

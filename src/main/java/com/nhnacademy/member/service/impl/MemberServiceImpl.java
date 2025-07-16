@@ -20,7 +20,7 @@ public class MemberServiceImpl implements MemberService {
      * @param memberRepository 회원 저장소 구현체
      */
     public MemberServiceImpl(MemberRepository memberRepository) {
-        //TODO#3-1 외부에서 생성된 MemberRepository를 주입 받습니다.
+        //외부에서 생성된 MemberRepository를 주입 받습니다.
         this.memberRepository = memberRepository;
     }
 
@@ -31,7 +31,6 @@ public class MemberServiceImpl implements MemberService {
      */
     @Override
     public void createMember(Member member) {
-        //TODO#3-2 구현
         memberRepository.save(member);
     }
 
@@ -43,7 +42,6 @@ public class MemberServiceImpl implements MemberService {
      */
     @Override
     public Member getMember(String id) {
-        //TODO#3-3 구현
         return memberRepository.findById(id).orElse(null);
     }
 
@@ -54,7 +52,6 @@ public class MemberServiceImpl implements MemberService {
      */
     @Override
     public List<Member> getAllMembers() {
-        //TODO#3-3 구현
         return memberRepository.findAll();
     }
 
@@ -65,7 +62,6 @@ public class MemberServiceImpl implements MemberService {
      */
     @Override
     public void updateMember(Member member) {
-        //TODO#3-4 구현
         memberRepository.update(member);
     }
 
@@ -76,7 +72,6 @@ public class MemberServiceImpl implements MemberService {
      */
     @Override
     public void deleteMember(String id) {
-        //TODO#3-5 구현
         memberRepository.deleteById(id);
     }
 
