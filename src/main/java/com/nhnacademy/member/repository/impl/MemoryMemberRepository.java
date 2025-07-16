@@ -19,7 +19,6 @@ public class MemoryMemberRepository implements MemberRepository {
      */
     private final Map<String, Member> memberMap = new HashMap<>();
 
-
     /**
      * 신규 회원을 저장소에 등록합니다.
      *
@@ -85,5 +84,10 @@ public class MemoryMemberRepository implements MemberRepository {
     public boolean existsByEmail(String email) {
         return memberMap.values().stream()
                 .anyMatch(member -> member.getEmail().equals(email));
+    }
+
+    @Override
+    public boolean existsById(String id) {
+        return memberMap.containsKey(id);
     }
 }

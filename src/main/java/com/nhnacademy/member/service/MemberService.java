@@ -12,7 +12,7 @@ public interface MemberService {
 
     List<Member> getAllMembers();
 
-    void updateMember(Member member);
+    Member updateMember(Member member);
 
     void deleteMember(String id);
 
