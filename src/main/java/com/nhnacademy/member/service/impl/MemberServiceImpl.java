@@ -61,8 +61,8 @@ public class MemberServiceImpl implements MemberService {
      * @param member 업데이트할 회원 정보
      */
     @Override
-    public void updateMember(Member member) {
-        memberRepository.update(member);
+    public Member updateMember(Member member) {
+        return memberRepository.update(member);
     }
 
     /**

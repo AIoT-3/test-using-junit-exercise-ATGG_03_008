@@ -17,4 +17,6 @@ public interface MemberRepository {
     List<Member> findAll();
 
     boolean existsByEmail(String email);
+
+    boolean existsById(String id);
 }
