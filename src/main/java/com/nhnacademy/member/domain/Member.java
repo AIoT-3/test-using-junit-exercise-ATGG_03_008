@@ -1,8 +1,5 @@
 package com.nhnacademy.member.domain;
 
-import org.apache.commons.lang3.StringUtils;
-import org.apache.commons.validator.routines.EmailValidator;
-
 public class Member {
 
     private final String id;
@@ -11,56 +8,15 @@ public class Member {
     private final String email;
     private final int age;
 
-    public Member(String id, String password, String name, String email, int age) {
-        validateId(id);
-        validatePassword(password);
-        validateName(name);
-        validateEmail(email);
-        validateAge(age);
+    // 비밀번호 검증 정규표현식 : 영문 + 숫자 조합, 8~20자
+    private final static String PASSWORD_PATTERN = "^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d]{8,20}$";
 
+    public Member(String id, String password, String name, String email, int age) {
         this.id = id;
         this.password = password;
         this.name = name;
         this.email = email;
         this.age = age;
-    }
-
-    private void validateId(String id) {
-        if(StringUtils.isEmpty(id)){
-            throw new IllegalArgumentException("아이디는 필수 입력값입니다.");
-        }
-    }
-
-    private void validatePassword(String password) {
-        if (StringUtils.isEmpty(password)) {
-            throw new IllegalArgumentException("비밀번호는 필수 입력값입니다.");
-        }
-
-        // 영문 + 숫자 조합, 8~20자
-        String pattern = "^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d]{8,20}$";
-        if (!password.matches(pattern)) {
-            throw new IllegalArgumentException("비밀번호는 8~20자리의 영문자, 숫자를 포함해야 합니다.");
-        }
-
-    }
-
-    private void validateName(String name) {
-        if (StringUtils.isEmpty(name)) {
-            throw new IllegalArgumentException("이름은 필수 입력값입니다.");
-        }
-    }
-
-    private void validateEmail(String email) {
-        EmailValidator emailValidator = EmailValidator.getInstance();
-        if(!emailValidator.isValid(email)){
-            throw new IllegalArgumentException("올바른 이메일 형식이 아닙니다.");
-        }
-    }
-
-    private void validateAge(int age) {
-        if (age < 0) {
-            throw new IllegalArgumentException("나이는 0보다 작을 수 없습니다.");
-        }
     }
 
     public String getId() {
@@ -82,5 +38,4 @@ public class Member {
     public int getAge() {
         return age;
     }
-
 }
