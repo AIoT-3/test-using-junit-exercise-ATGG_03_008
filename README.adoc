@@ -84,5 +84,3 @@ assertAll(
 * 공식 문서: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html
 * GitHub 저장소: https://github.com/mockito/mockito
 * Maven : https://mvnrepository.com/artifact/org.mockito/mockito-core
-
-
