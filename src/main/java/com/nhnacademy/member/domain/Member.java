@@ -12,7 +12,7 @@ public class Member {
     private final int age;
     private int money;
     private int point;
-    
+
     public Member(String id, String password, String name, String email, int age) {
         validateId(id);
         validatePassword(password);
@@ -121,6 +121,5 @@ public class Member {
         }
         point -= amount;
     }
-    
-    
+
 }
