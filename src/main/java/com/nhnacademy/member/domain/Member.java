@@ -10,21 +10,26 @@ public class Member {
     private final String name;
     private final String email;
     private final int age;
-
+    private int money;
+    private int point;
+    
     public Member(String id, String password, String name, String email, int age) {
         validateId(id);
         validatePassword(password);
         validateName(name);
         validateEmail(email);
         validateAge(age);
+        validateMoney(money);
 
         this.id = id;
         this.password = password;
         this.name = name;
         this.email = email;
         this.age = age;
+        this.money = 100_0000;
+        this.point = 100_0000;
     }
-
+    
     private void validateId(String id) {
         if(StringUtils.isEmpty(id)){
             throw new IllegalArgumentException("아이디는 필수 입력값입니다.");
@@ -63,6 +68,12 @@ public class Member {
         }
     }
 
+    private void validateMoney(int money) {
+        if (money < 0) {
+            throw new IllegalArgumentException("금액은 0보다 작을 수 없습니다.");
+        }
+    }
+
     public String getId() {
         return id;
     }
@@ -83,4 +94,33 @@ public class Member {
         return age;
     }
 
+    public int getMoney() {
+        return money;
+    }
+
+    public int getPoint() {
+        return point;
+    }
+
+    public void payWithMoney(int amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("결제 금액은 0보다 커야 합니다.");
+        }
+        if (money < amount) {
+            throw new IllegalArgumentException("잔액이 부족합니다.");
+        }
+        money -= amount;
+    }
+
+    public void payWithPoint(int amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("결제 금액은 0보다 커야 합니다.");
+        }
+        if (point < amount) {
+            throw new IllegalArgumentException("포인트가 부족합니다.");
+        }
+        point -= amount;
+    }
+    
+    
 }
