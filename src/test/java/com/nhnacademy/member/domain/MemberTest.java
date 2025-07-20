@@ -105,4 +105,32 @@ public class MemberTest {
                 () -> assertEquals(30, member.getAge())
         );
     }
+
+
+    //TODO#1-6  추가된 요구사항 테스트 작성
+
+    @Test
+    @DisplayName("회원 현금 조회 성공")
+    void getMoney_returnsCorrectMoney() {
+
+    }
+
+    @Test
+    @DisplayName("회원 포인트 조회 성공")
+    void getPoint_returnsCorrectPoint() {
+
+    }
+    
+    
+    @Test
+    @DisplayName("현금결제")
+    void payWithMoney() {
+
+    }
+
+    @Test
+    @DisplayName("포인트결제")
+    void payWithPoint() {
+
+    }
 }

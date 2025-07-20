@@ -16,9 +16,9 @@ public class PaymentService {
 
     public PaymentService(LoginAdaptor loginAdaptor, CartAdaptor cartAdaptor, MemberService memberService) {
         //TODO#4-1 LoginAdaptor, CartAdaptor, MemberService 를 초기화 합니다.
-        this.loginAdaptor = loginAdaptor;
-        this.cartAdaptor = cartAdaptor;
-        this.memberService = memberService;
+        this.loginAdaptor = null;
+        this.cartAdaptor = null;
+        this.memberService = null;
     }
 
     public void payWithMoney(String memberId, String password){
@@ -29,20 +29,13 @@ public class PaymentService {
         Member member = memberService.getMember(loginResponse.getMemberId());
         //장바구니 조회
         Cart cart = cartAdaptor.getCart(loginResponse.getMemberId(), loginResponse.getCartId());
-        //현금결제
-        member.payWithMoney(cart.getTotalPrice());
+        //현금결제 구현
+
     }
 
     public void payWithPoint(String memberId, String password){
         //TODO#4-3 포인트결제를 구현 합니다. mockito를 활용한 테스트코드 작성
-        //로그인
-        LoginResponse loginResponse =  loginAdaptor.doLogin(new LoginRequest(memberId, password));
-        //회원조회
-        Member member = memberService.getMember(loginResponse.getMemberId());
-        //장바구니 조회
-        Cart cart = cartAdaptor.getCart(loginResponse.getMemberId(), loginResponse.getCartId());
-        //포인트결제
-        member.payWithPoint(cart.getTotalPrice());
+
     }
 
 }
