@@ -30,6 +30,8 @@ public class LoginApiAdaptor implements LoginAdaptor {
     @Override
     public LoginResponse doLogin(LoginRequest loginRequest) {
 
+        //TODO#2-2 LoginApi 구현, 테스트코드(필수) 반드시 작성할 것
+
         String apiUrl = API_URL + "/api/users/login";
         String requestBody;
 

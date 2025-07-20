@@ -27,6 +27,7 @@ public class CartApiAdaptor implements CartAdaptor {
         this.objectMapper = objectMapper;
     }
 
+    //TODO#3-2 - 장바구니 api 구현, 테스트 코드 작성 (필수)
     @Override
     public Cart getCart(String memberId, Long cartId) {
 

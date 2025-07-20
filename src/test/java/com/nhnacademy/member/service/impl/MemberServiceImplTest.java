@@ -36,14 +36,14 @@ class MemberServiceImplTest {
         // Mockito.mock()을 사용하여 MemberRepository의 가짜 객체를 생성합니다.
         memberRepository = Mockito.mock(MemberRepository.class);
 
-        // TODO#2-1 생성된 가짜 객체를 MemberServiceImpl에 주입합니다.
+        // 생성된 가짜 객체를 MemberServiceImpl에 주입합니다.
         memberService = new MemberServiceImpl(memberRepository);
     }
 
     @Test
     @DisplayName("memberService가 MemberServiceImpl의 인스턴스인지 검증")
     void memberService_isInstanceOf_MemberServiceImpl() {
-        // TODO#2-2 Test Code 구현
+        // Test Code 구현
         // MemberService 인터페이스의 구현체가 실제로 MemberServiceImpl 클래스의 인스턴스인지 확인
         // 의존성 주입이 올바르게 이루어졌는지 검증하는 테스트
         // assertInstanceOf는 두 번째 매개변수(검사할 객체)가 첫 번째 매개변수로 지정된 클래스의 인스턴스인지 검증하는 메서드입니다.
@@ -53,7 +53,7 @@ class MemberServiceImplTest {
     @Test
     @DisplayName("중복된 회원 ID로 가입 시 예외 발생")
     void createMember_duplicateId_throwsException() {
-        //TODO#2-3 Test Code를 작성하고 해당 Test Case를 만족할 수 있도록 MemberServiceImpl을 구현합니다.
+        //Test Code를 작성하고 해당 Test Case를 만족할 수 있도록 MemberServiceImpl을 구현합니다.
         Member member = new Member("marco", "password123", "마르코", "marco@nhnacademy.com", 30);
 
         // when()을 사용하여 mock 객체의 메소드 호출에 대한 동작을 정의합니다.
@@ -71,7 +71,7 @@ class MemberServiceImplTest {
     @Test
     @DisplayName("중복된 이메일로 가입 시 예외 발생")
     void createMember_duplicateEmail_throwsException() {
-        //TODO#2-4 Test Code를 작성하고 해당 Test Case를 만족할 수 있도록 MemberServiceImpl을 구현합니다.
+        //Test Code를 작성하고 해당 Test Case를 만족할 수 있도록 MemberServiceImpl을 구현합니다.
 
         // 테스트를 위한 회원 데이터 생성
         // ID: marco, 비밀번호: password123, 이름: 마르코, 이메일: marco@nhnacademy.com, 나이: 30
@@ -95,7 +95,7 @@ class MemberServiceImplTest {
     @Test
     @DisplayName("회원 생성 성공")
     void createMember_success() {
-        //TODO#2-5 Test Code를 작성
+        //Test Code를 작성
 
         // 테스트용 Member 객체 생성
         Member member = new Member("marco", "password123", "마르코", "marco@nhnacademy.com", 30);
@@ -119,7 +119,7 @@ class MemberServiceImplTest {
     @Test
     @DisplayName("존재하지 않는 회원 조회 시 예외 발생")
     void getMember_notFound_throwsException() {
-        // TODO#2-6 Test Code를 작성하고 해당 Test Case를 만족할 수 있도록 MemberServiceImpl을 구현합니다.
+        // Test Code를 작성하고 해당 Test Case를 만족할 수 있도록 MemberServiceImpl을 구현합니다.
 
         // findById 메소드가 호출될 때 빈 Optional을 반환하도록 설정
         // 이는 회원을 찾을 수 없는 상황을 시뮬레이션
@@ -134,7 +134,7 @@ class MemberServiceImplTest {
     @Test
     @DisplayName("회원 조회 성공")
     void getMember_success() {
-        //TODO#2-7 Test Code를 작성하고 해당 Test Case를 만족할 수 있도록 MemberServiceImpl을 구현합니다.
+        //Test Code를 작성하고 해당 Test Case를 만족할 수 있도록 MemberServiceImpl을 구현합니다.
 
         // 테스트 설명: 존재하는 회원의 ID로 조회했을 때 해당 회원의 정보가 정확히 반환되는지 검증
         // 1. 테스트용 Member 객체를 생성하여 예상되는 결과값 설정
@@ -164,7 +164,7 @@ class MemberServiceImplTest {
     @Test
     @DisplayName("전체 회원 조회 - 빈 리스트 반환")
     void getAllMembers_empty() {
-        // TODO#2-8 Test Code를 작성하고 해당 Test Case를 만족할 수 있도록 MemberServiceImpl을 구현합니다.
+        // Test Code를 작성하고 해당 Test Case를 만족할 수 있도록 MemberServiceImpl을 구현합니다.
         // 테스트 설명: 회원이 한 명도 없는 경우, 빈 리스트가 반환되는지 검증
         // 1. findAll() 메소드가 빈 리스트를 반환하도록 설정
         // 2. 전체 회원 조회 서비스 실행
@@ -184,7 +184,7 @@ class MemberServiceImplTest {
     @Test
     @DisplayName("전체 회원 조회 - 나이 기준 내림차순 정렬")
     void getAllMembers_sortedByAgeDesc() {
-        // TODO#2-9 Test Code를 작성하고 해당 Test Case를 만족할 수 있도록 MemberServiceImpl을 구현합니다.
+        // Test Code를 작성하고 해당 Test Case를 만족할 수 있도록 MemberServiceImpl을 구현합니다.
         // 서로 다른 나이를 가진 회원들로 테스트용 리스트 생성
         List<Member> members = new ArrayList<>() {{
             add(new Member("user1", "password123", "유저1", "user1@test.com", 20));
@@ -192,7 +192,7 @@ class MemberServiceImplTest {
             add(new Member("user3", "password123", "유저3", "user3@test.com", 25));
         }};
 
-        // findAll 메소드 호출 시 생성한 리스트 반환하도록 설정
+        // findAll 메소드 호출 시 생성한 리스트 반환하도록 F설정
         when(memberRepository.findAll()).thenReturn(members);
 
         // 전체 회원 조회 실행
@@ -208,7 +208,7 @@ class MemberServiceImplTest {
     @Test
     @DisplayName("존재하지 않는 회원 수정 시 예외 발생")
     void updateMember_notFound_throwsException() {
-        // TODO#2-10 Test Code를 작성하고 해당 Test Case를 만족할 수 있도록 MemberServiceImpl을 구현합니다.
+        //Test Code를 작성하고 해당 Test Case를 만족할 수 있도록 MemberServiceImpl을 구현합니다.
         Member member = new Member("nonexistent", "password123", "Name", "email@test.com", 25);
         when(memberRepository.findById(anyString())).thenReturn(Optional.empty());
         assertThrows(MemberNotFoundException.class, () -> memberService.updateMember(member));
@@ -217,7 +217,7 @@ class MemberServiceImplTest {
     @Test
     @DisplayName("중복된 이메일로 회원 수정 시 예외 발생")
     void updateMember_duplicateEmail_throwsException() {
-        // TODO#2-11 Test Code를 작성하고 해당 Test Case를 만족할 수 있도록 MemberServiceImpl을 구현합니다.
+        // Test Code를 작성하고 해당 Test Case를 만족할 수 있도록 MemberServiceImpl을 구현합니다.
         Member member = new Member("marco", "password123", "NewName", "existing@test.com", 25);
         Member update = new Member("marco", "password123", "NewName", "new-email@test.com", 25);
         when(memberRepository.findById(anyString())).thenReturn(Optional.of(member));
@@ -228,7 +228,7 @@ class MemberServiceImplTest {
     @Test
     @DisplayName("회원 수정 성공")
     void updateMember_success() {
-        // TODO#2-12 Test Code를 작성하고 해당 Test Case를 만족할 수 있도록 MemberServiceImpl을 구현합니다.
+        // Test Code를 작성하고 해당 Test Case를 만족할 수 있도록 MemberServiceImpl을 구현합니다.
         // 기존 회원과 수정될 회원 정보 생성
         Member existingMember = new Member("marco", "password123", "마르코", "marco@nhnacademy.com", 30);
         Member updatedMember = new Member("marco", "newpassword123", "마크", "mark@nhnacademy.com", 40);
@@ -261,7 +261,7 @@ class MemberServiceImplTest {
     @Test
     @DisplayName("존재하지 않는 회원 삭제 시 예외 발생")
     void deleteMember_notFound_throwsException() {
-        // TODO#2-13 Test Code를 작성하고 해당 Test Case를 만족할 수 있도록 MemberServiceImpl을 구현합니다.
+        // Test Code를 작성하고 해당 Test Case를 만족할 수 있도록 MemberServiceImpl을 구현합니다.
 
         when(memberRepository.findById(anyString())).thenReturn(Optional.empty());
         assertThrows(MemberNotFoundException.class, () ->
@@ -271,7 +271,7 @@ class MemberServiceImplTest {
     @Test
     @DisplayName("회원 삭제 성공")
     void deleteMember_success() {
-        // TODO#2-14 Test Code를 작성하고 해당 Test Case를 만족할 수 있도록 MemberServiceImpl을 구현합니다.
+        // Test Code를 작성하고 해당 Test Case를 만족할 수 있도록 MemberServiceImpl을 구현합니다.
         
         // 삭제할 회원 정보 생성
         Member member = new Member("marco", "password123", "마르코", "marco@nhnacademy.com", 30);

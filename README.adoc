@@ -1,88 +1,164 @@
 = JUnit과 Mockito를 사용한 자바 테스트
 
-== 테스트 구조
+== 프로젝트 개요
 
-테스트 클래스는 JUnit 5의 `@Test`, `@BeforeEach`, `@DisplayName` 등의 어노테이션을 사용하여 테스트를 구성하고 설명합니다.
+이 프로젝트는 장바구니 시스템의 결제 기능을 구현하고 테스트하는 예제입니다.
 
-== Mockito 프레임워크
+== API 구현
 
-Mockito는 단위 테스트를 위한 모킹 프레임워크로, 간단하고 깔끔한 API를 제공합니다.
-주요 기능:
+* 외부 API 문서를 참조하여 구현: https://github.com/nhnacademy-bootcamp/web-frontend/blob/main/04.%EC%8B%A4%EC%8A%B5/01.%EC%9E%A5%EB%B0%94%EA%B5%AC%EB%8B%88%20%EC%A1%B0%ED%9A%8C/api.adoc
 
-* 모의 객체(Mock) 쉽게 생성
-* 모의 객체의 동작 검증
-* 메소드 호출에 대한 반환값 설정
-* 예외 상황 시뮬레이션 및 오류 처리 검증
 
-=== Mockito 사용의 이점
+== Member 구현
 
-Mockito를 사용해야 하는 주요 이유:
-
-* 의존성 격리: 외부 시스템이나 복잡한 의존성을 가진 코드를 격리하여 순수한 단위 테스트 가능
-* 테스트 속도 향상: 실제 객체 대신 가벼운 모의 객체를 사용하여 테스트 실행 속도 개선
-* 비용 절감: 데이터베이스, 외부 API 등 실제 리소스 사용 없이 테스트 가능
-* 예측 가능성: 테스트 환경을 완벽하게 통제하여 일관된 테스트 결과 보장
-* 엣지 케이스 테스트: 실제 환경에서 재현하기 어려운 상황을 쉽게 시뮬레이션
-
-이러한 이점들로 인해 Mockito는 현대 자바 테스팅에서 필수적인 도구로 자리잡았습니다.
-
-=== Mockito 기본 사용법
+* Member 클래스에 결제 관련 필드 추가:
 
 [source,java]
 ----
-// 모의 객체 생성
-ServiceClass mock = Mockito.mock(ServiceClass.class);
-
-// 동작 정의
-when(mock.someMethod()).thenReturn(값);
-
-// 상호작용 검증
-verify(mock).someMethod();
+    private int money;    // 현금 잔액
+    private int point;    // 포인트 잔액
 ----
 
-== 테스트 예제
+* 회원이 생성되면 MemberRepository에 등록됩니다
+** 등록 시 기본값:
+*** money: 1000000
+*** point: 1000000
 
-Member 클래스 테스트의 예시입니다:
+* 결제 메소드 구현:
+** payWithMoney(int amount): 현금 결제
+** payWithPoint(int amount): 포인트 결제
+
+== 로그인 구현
+
+* LoginAdaptor 인터페이스 구현
+** doLogin(LoginRequest) 메소드 구현
+** LoginResponse 반환 (memberId, cartId 포함)
+
+
+== 장바구니 구현
+
+* CartAdaptor 인터페이스 구현
+** getCart(String memberId, String cartId) 메소드 구현
+** Cart 객체 반환 (totalPrice 포함)
+
+== 결제 시스템 구현
+
+=== PaymentService
+
+* 의존성
+** LoginAdaptor: 로그인 처리
+** CartAdaptor: 장바구니 조회
+** MemberService: 회원 정보 조회
+
+=== 결제 메소드
+
+* payWithMoney(String memberId, String password)
+** 로그인 수행
+** 회원 정보 조회
+** 장바구니 조회
+** 현금 결제 진행
+
+* payWithPoint(String memberId, String password)
+** 로그인 수행
+** 회원 정보 조회
+** 장바구니 조회
+** 포인트 결제 진행
+
+== Test Code 작성 및 구현
+* 단위테스트(Unit Test ) 진행
+* Mockito를 이용한 API Test 진행
+* SLF4J 로깅 라이브러리를 적극 활용.
+
+
+== JSON 
+[source,xml]
+----
+<dependency>
+    <groupId>com.fasterxml.jackson.core</groupId>
+    <artifactId>jackson-databind</artifactId>
+    <version>2.19.1</version>
+</dependency>
+----
+
+=== Jackson JSON 라이브러리
+
+Jackson은 Java용 JSON 처리 라이브러리로, 객체를 JSON으로 직렬화하고 역직렬화하는 기능을 제공합니다.
+
+==== 기본 사용법
 
 [source,java]
 ----
-@BeforeEach
-void setUp() {
-    member = new Member("marco", "password123", "마르코", "marco@nhnacademy.com", 30);
+// ObjectMapper 인스턴스 생성
+ObjectMapper mapper = new ObjectMapper();
+
+// Java 객체를 JSON 문자열로 변환
+String json = mapper.writeValueAsString(someObject);
+
+// JSON 문자열을 Java 객체로 변환
+SomeClass obj = mapper.readValue(json, SomeClass.class);
+
+// JSON 파일에서 읽기
+SomeClass obj = mapper.readValue(new File("data.json"), SomeClass.class);
+----
+
+==== 주요 어노테이션
+
+* @JsonProperty: JSON 필드명 지정
+* @JsonIgnore: JSON 직렬화/역직렬화 제외
+* @JsonFormat: 날짜/시간 포맷 지정
+* @JsonInclude: null값 처리 방식 지정
+
+== SLF4J 로깅
+
+=== 개요
+
+SLF4J(Simple Logging Facade for Java)는 다양한 로깅 프레임워크에 대한 추상화 계층을 제공하는 인터페이스입니다.
+
+=== 의존성 추가
+
+[source,xml]
+----
+<dependency>
+      <groupId>ch.qos.logback</groupId>
+      <artifactId>logback-classic</artifactId>
+      <version>1.5.18</version>
+      <scope>compile</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-api</artifactId>
+      <version>2.0.17</version>
+    </dependency>
+----
+
+=== 로거 설정
+
+[source,java]
+----
+// 클래스에서 로거 인스턴스 생성
+private static final Logger log = LoggerFactory.getLogger(YourClass.class);
+----
+
+=== 로깅 예제
+
+[source,java]
+----
+// 다양한 로그 레벨
+log.trace("가장 상세한 로그");
+log.debug("디버깅용 로그");
+log.info("정보성 로그");
+log.warn("경고성 로그");
+log.error("에러 로그");
+
+// 변수 포함 로깅
+String userName = "John";
+log.info("User {} logged in", userName);
+
+// 예외 로깅
+try {
+    // some code
+} catch (Exception e) {
+    log.error("Error occurred", e);
 }
-
-@Test
-@DisplayName("회원 아이디 조회 성공")
-void getId_returnsCorrectId() {
-    assertEquals("marco", member.getId());
-}
 ----
-
-== 검증(Assertions)
-
-테스트에서 사용되는 JUnit 검증 메소드:
-
-* `assertEquals`: 기대값과 실제값이 동일한지 검증
-* `assertAll`: 여러 검증을 그룹화하여 실행
-
-그룹 검증 예시:
-
-[source,java]
-----
-assertAll(
-    () -> assertEquals("marco", member.getId()),
-    () -> assertEquals("password123", member.getPassword()),
-    () -> assertEquals("마르코", member.getName()),
-    () -> assertEquals("marco@nhnacademy.com", member.getEmail()),
-    () -> assertEquals(30, member.getAge())
-);
-----
-
-== Mockito 관련 리소스
-
-* 공식 웹사이트: https://site.mockito.org/
-* 공식 문서: https://javadoc.io/doc/org.mockito/mockito-core/latest/org/mockito/Mockito.html
-* GitHub 저장소: https://github.com/mockito/mockito
-* Maven : https://mvnrepository.com/artifact/org.mockito/mockito-core
-
-
