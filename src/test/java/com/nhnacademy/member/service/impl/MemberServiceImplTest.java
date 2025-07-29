@@ -30,26 +30,16 @@ class MemberServiceImplTest {
     
     MemberService memberService;
     MemberRepository memberRepository;
-    
+
     @BeforeEach
     void setUp() {
-        // Mockito.mock()을 사용하여 MemberRepository의 가짜 객체를 생성합니다.
-        memberRepository = Mockito.mock(MemberRepository.class);
+        //TODO#2-1 Mockito.mock()을 사용하여 MemberRepository의 가짜 객체를 생성합니다.
+        memberRepository = null;
 
-        // TODO#2-1 생성된 가짜 객체를 MemberServiceImpl에 주입합니다.
+        // TODO#2-2 생성된 가짜 객체를 MemberServiceImpl에 주입합니다.
         memberService =  null;
     }
 
-    @Test
-    @DisplayName("memberService가 MemberServiceImpl의 인스턴스인지 검증")
-    void memberService_isInstanceOf_MemberServiceImpl() {
-        // TODO#2-2 Test Code 구현
-        // MemberService 인터페이스의 구현체가 실제로 MemberServiceImpl 클래스의 인스턴스인지 확인
-        // 의존성 주입이 올바르게 이루어졌는지 검증하는 테스트
-        // assertInstanceOf는 두 번째 매개변수(검사할 객체)가 첫 번째 매개변수로 지정된 클래스의 인스턴스인지 검증하는 메서드입니다.
-
-    }
-    
     @Test
     @DisplayName("중복된 회원 ID로 가입 시 예외 발생")
     void createMember_duplicateId_throwsException() {
