@@ -39,7 +39,7 @@ public class MemberServiceImpl implements MemberService {
      * ID로 회원을 조회합니다.
      *
      * @param id 조회할 회원의 ID
-     * @return 조회된 회원 정보, 없을 경우 null
+     * @return 조회된 회원 정보
      */
     @Override
     public Member getMember(String id) {
