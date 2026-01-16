@@ -4,7 +4,7 @@ import com.nhnacademy.member.domain.Member;
 
 import java.util.List;
 import java.util.Optional;
-//TODO#2-0 Member 객체를 저장하기위한 인터페이스 입니다.
+//TODO#2-0 Member 객체를 저장하기 위한 인터페이스입니다.
 public interface MemberRepository {
     Member save(Member member);
 

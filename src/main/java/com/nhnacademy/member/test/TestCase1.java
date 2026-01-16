@@ -21,7 +21,7 @@ public class TestCase1 {
      */
     private static void testCreateMember(MemberService memberService) {
 
-        /** TODO#4-1 다음 메시지가 출력될 수 있도록 구현 합니다.
+        /** TODO#4-1 다음 메시지가 출력될 수 있도록 구현합니다.
          * Create Member Test:
          * Expected ID: marco1, Actual ID: marco1
          * Expected Name: 마르코, Actual Name: 마르코
@@ -38,7 +38,7 @@ public class TestCase1 {
      * @param memberService 회원 서비스 구현체
      */
     private static void testGetMember(MemberService memberService) {
-        /** TODO#4-2 다음 메시지가 출력될 수 있도록 구현 합니다.
+        /** TODO#4-2 다음 메시지가 출력될 수 있도록 구현합니다.
          * Get Member Test:
          * Found member: true
          * Member ID: marco1
@@ -56,7 +56,7 @@ public class TestCase1 {
      * @param memberService 회원 서비스 구현체
      */
     private static void testUpdateMember(MemberService memberService) {
-        /** TODO#4-3 다음 메시지가 출력될 수 있도록 구현 합니다.
+        /** TODO#4-3 다음 메시지가 출력될 수 있도록 구현합니다.
          * Update Member Test:
          * Expected Name: 마르코2, Actual Name: 마르코2
          * Expected Email: marco2@nhnacademy.com, Actual Email: marco2@nhnacademy.com
@@ -72,7 +72,7 @@ public class TestCase1 {
      * @param memberService 회원 서비스 구현체
      */
     private static void testDeleteMember(MemberService memberService) {
-        /** TODO#4-4 다음 메시지가 출력될 수 있도록 구현 합니다.
+        /** TODO#4-4 다음 메시지가 출력될 수 있도록 구현합니다.
          * Delete Member Test:
          * Member successfully deleted: true
          */
@@ -87,7 +87,7 @@ public class TestCase1 {
      */
     private static void testGetAllMembers(MemberService memberService) {
 
-        /**  TODO#4-5 다음 메시지가 출력될 수 있도록 구현 합니다.
+        /**  TODO#4-5 다음 메시지가 출력될 수 있도록 구현합니다.
          * Get All Members Test:
          * Number of members: 2
          * Member ID: test2
@@ -104,8 +104,8 @@ public class TestCase1 {
 
     public static void main(String[] args) {
         /**
-         * TODO#4-0 테스트 메서드가 순서대로 실행 됩니다.
-         * MemberService 객체를 생성 합니다.
+         * TODO#4-0 테스트 메서드가 순서대로 실행됩니다.
+         * MemberService 객체를 생성합니다.
          */
         MemberService memberService =  null;
 

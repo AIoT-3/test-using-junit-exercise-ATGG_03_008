@@ -15,7 +15,7 @@ public class MemoryMemberRepository implements MemberRepository {
      * 회원 정보를 저장하는 Map 컬렉션
      * Key: 회원 ID (String)
      * Value: Member 객체
-     * TODO#2-1 memberMap 초기화 합니다.
+     * TODO#2-1 memberMap 초기화합니다.
      */
     private final Map<String, Member> memberMap = null;
 
