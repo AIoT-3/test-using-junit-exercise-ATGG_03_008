@@ -104,7 +104,7 @@ public class Member {
 
     }
 
-    //TODO#1-5 카드결제 구현
+    //TODO#1-5 포인트결제 구현
     public void payWithPoint(int amount) {
 
     }
