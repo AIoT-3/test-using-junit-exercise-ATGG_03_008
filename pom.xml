@@ -18,7 +18,7 @@
 
   <!--
     junit-bom
-    JUnit BOM (Bill of Materials)은 JUnit 의존성들의 버전을 관리해주는 도구입니다.
+    JUnit BOM (Bill of Materials)은 JUnit 의존성들의 버전을 관리해 주는 도구입니다.
     BOM을 사용하면 개별 JUnit 의존성들의 버전을 명시하지 않아도 되며,
     모든 JUnit 관련 라이브러리들의 버전 일관성을 보장받을 수 있습니다.
 

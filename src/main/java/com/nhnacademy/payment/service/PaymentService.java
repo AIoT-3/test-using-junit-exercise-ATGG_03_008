@@ -15,14 +15,14 @@ public class PaymentService {
     private final MemberService memberService;
 
     public PaymentService(LoginAdaptor loginAdaptor, CartAdaptor cartAdaptor, MemberService memberService) {
-        //TODO#4-1 LoginAdaptor, CartAdaptor, MemberService 를 초기화 합니다.
+        //TODO#4-1 LoginAdaptor, CartAdaptor, MemberService 를 초기화합니다.
         this.loginAdaptor = null;
         this.cartAdaptor = null;
         this.memberService = null;
     }
 
     public void payWithMoney(String memberId, String password){
-        //TODO#4-2 현금결제를 구현 합니다. mockito를 활용한 테스트코드 작성
+        //TODO#4-2 현금결제를 구현합니다. mockito를 활용한 테스트 코드 작성
         //로그인
         LoginResponse loginResponse =  loginAdaptor.doLogin(new LoginRequest(memberId, password));
         //회원조회
@@ -34,7 +34,7 @@ public class PaymentService {
     }
 
     public void payWithPoint(String memberId, String password){
-        //TODO#4-3 포인트결제를 구현 합니다. mockito를 활용한 테스트코드 작성
+        //TODO#4-3 포인트결제를 구현합니다. mockito를 활용한 테스트 코드 작성
 
     }
 

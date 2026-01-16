@@ -28,7 +28,7 @@ public class Member {
         this.name = name;
         this.email = email;
         this.age = age;
-        //TODO#1-2  money, point 을 100_0000 초기화 합니다.
+        //TODO#1-2  money, point 을 100_0000 초기화합니다.
 
     }
     
@@ -96,7 +96,7 @@ public class Member {
         return age;
     }
 
-    //TODO#1-3 money, point get method를 추가 합니다.
+    //TODO#1-3 money, point get method를 추가합니다.
 
 
     //TODO#1-4 현금결제 구현

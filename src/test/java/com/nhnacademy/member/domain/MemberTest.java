@@ -13,13 +13,13 @@ public class MemberTest {
     
     /**
      *
-     * @BeforeEach 애노테이션이 붙은 메서드는 각각의 테스트 메서드가 실행되기 전에 실행됩니다.
+     * @BeforeEach 어노테이션이 붙은 메서드는 각각의 테스트 메서드가 실행되기 전에 실행됩니다.
      * 여기서는 각 테스트에서 사용할 Member 객체를 생성하여 초기화합니다.
      */
     @BeforeEach
     void setUp() {
         /**
-         *  Member 객체를 생성 합니다.
+         *  Member 객체를 생성합니다.
          *  id = marco
          *  password = password123
          *  name = 마르코
@@ -48,35 +48,35 @@ public class MemberTest {
          *          assertEquals(expected, actual);
          */
 
-        //member.getId()를 호출시 "marco" 반환되는지 검증 합니다.
+        //member.getId()를 호출 시 "marco" 반환되는지 검증합니다.
         assertEquals("marco", member.getId());
     }
 
     @Test
     @DisplayName("회원 비밀번호 조회 성공")
     void getPassword_returnsCorrectPassword() {
-        //member.getPassword() 호출시 "password123" 반환되는지 검증 합니다.
+        //member.getPassword() 호출 시 "password123" 반환되는지 검증합니다.
         assertEquals("password123", member.getPassword());
     }
 
     @Test
     @DisplayName("회원 이름 조회 성공")
     void getName_returnsCorrectName() {
-        //member.getName() 호출시 "마르코" 반환되는지 검증 합니다.
+        //member.getName() 호출 시 "마르코" 반환되는지 검증합니다.
         assertEquals("마르코", member.getName());
     }
 
     @Test
     @DisplayName("회원 이메일 조회 성공")
     void getEmail_returnsCorrectEmail() {
-        //member.getEmail() 호출시 "marco@nhnacademy.com" 반환되는지 검증 합니다.
+        //member.getEmail() 호출 시 "marco@nhnacademy.com" 반환되는지 검증합니다.
         assertEquals("marco@nhnacademy.com", member.getEmail());
     }
 
     @Test
     @DisplayName("회원 나이 조회 성공")
     void getAge_returnsCorrectAge() {
-        //member.getAge() 호출시 30 반환되는지 검증 합니다.
+        //member.getAge() 호출 시 30 반환되는지 검증합니다.
         assertEquals(30, member.getAge());
     }
 
@@ -96,7 +96,7 @@ public class MemberTest {
          *    () -> assertTrue(user.isActive())
          * );
          */
-        //assertAll를 사용해서 모든 속성을 그룹화하여 한 번에 검증 합니다.
+        //assertAll를 사용해서 모든 속성을 그룹화하여 한 번에 검증합니다.
         assertAll(
                 () -> assertEquals("marco", member.getId()),
                 () -> assertEquals("password123", member.getPassword()),
