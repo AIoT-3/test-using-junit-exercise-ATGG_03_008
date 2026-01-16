@@ -20,7 +20,7 @@ public class MemberServiceImpl implements MemberService {
      * @param memberRepository 회원 저장소 구현체
      */
     public MemberServiceImpl(MemberRepository memberRepository) {
-        //외부에서 생성된 MemberRepository를 주입 받습니다.
+        //외부에서 생성된 MemberRepository를 주입받습니다.
         this.memberRepository = memberRepository;
     }
 

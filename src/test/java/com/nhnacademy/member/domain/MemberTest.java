@@ -19,7 +19,7 @@ public class MemberTest {
     @BeforeEach
     void setUp() {
         /**
-         *  TODO#1-1 Member 객체를 생성 합니다.
+         *  TODO#1-1 Member 객체를 생성합니다.
          *  id = marco
          *  password = password123
          *  name = 마르코
@@ -48,35 +48,35 @@ public class MemberTest {
          *          assertEquals(expected, actual);
          */
 
-        //TODO#1-2 member.getId()를 호출시 "marco" 반환되는지 검증 합니다.
+        //TODO#1-2 member.getId()를 호출 시 "marco" 반환되는지 검증합니다.
 
     }
 
     @Test
     @DisplayName("회원 비밀번호 조회 성공")
     void getPassword_returnsCorrectPassword() {
-        //TODO#1-3 member.getPassword() 호출시 "password123" 반환되는지 검증 합니다.
+        //TODO#1-3 member.getPassword() 호출 시 "password123" 반환되는지 검증합니다.
 
     }
 
     @Test
     @DisplayName("회원 이름 조회 성공")
     void getName_returnsCorrectName() {
-        //TODO#1-4 member.getName() 호출시 "마르코" 반환되는지 검증 합니다.
+        //TODO#1-4 member.getName() 호출 시 "마르코" 반환되는지 검증합니다.
 
     }
 
     @Test
     @DisplayName("회원 이메일 조회 성공")
     void getEmail_returnsCorrectEmail() {
-        //TODO#1-5 member.getEmail() 호출시 "marco@nhnacademy.com" 반환되는지 검증 합니다.
+        //TODO#1-5 member.getEmail() 호출 시 "marco@nhnacademy.com" 반환되는지 검증합니다.
 
     }
 
     @Test
     @DisplayName("회원 나이 조회 성공")
     void getAge_returnsCorrectAge() {
-        //TODO#1-6 member.getAge() 호출시 30 반환되는지 검증 합니다.
+        //TODO#1-6 member.getAge() 호출 시 30 반환되는지 검증합니다.
 
     }
 
@@ -96,7 +96,7 @@ public class MemberTest {
          *    () -> assertTrue(user.isActive())
          * );
          */
-        //TODO#1-7 assertAll를 사용해서 모든 속성을 그룹화하여 한 번에 검증 합니다.
+        //TODO#1-7 assertAll를 사용해서 모든 속성을 그룹화하여 한 번에 검증합니다.
         
     }
 }
