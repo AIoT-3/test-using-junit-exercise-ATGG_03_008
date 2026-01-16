@@ -3,7 +3,7 @@ package com.nhnacademy.member.service;
 import com.nhnacademy.member.domain.Member;
 
 import java.util.List;
-//MemberService 인터페이스 입니다.
+// MemberService 인터페이스입니다.
 public interface MemberService {
 
     void createMember(Member member);

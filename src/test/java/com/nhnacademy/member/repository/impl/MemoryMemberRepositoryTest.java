@@ -39,8 +39,8 @@ class MemoryMemberRepositoryTest {
      */
     @BeforeAll
     static void setUp() {
-        //TODO#1-0 : memberRepository를 생성 합니다.
-        memberRepository = null;
+        // memberRepository를 생성합니다.
+        memberRepository = new MemoryMemberRepository();
     }
 
     @Test
