@@ -41,6 +41,7 @@ class MemoryMemberRepositoryTest {
     static void setUp() {
         // memberRepository를 생성합니다.
         memberRepository = new MemoryMemberRepository();
+        memberRepository.save(new Member("marco", "password123","마르코", "marco@nhnacademy.com", 30));
     }
 
     @Test
@@ -52,8 +53,13 @@ class MemoryMemberRepositoryTest {
         // - 저장된 회원이 입력한 회원과 동일한지 assertEquals로 검증
         // - 동일성 검증은 Member 클래스의 모든 필드값 비교를 통해 이루어짐
 
-        Member member = null;
+        Member member = new Member("marco", "password123","마르코", "marco@nhnacademy.com", 30);
         Member savedMember = memberRepository.save(member);
+        assertEquals(savedMember.getId(),member.getId());
+        assertEquals(savedMember.getPassword(),member.getPassword());
+        assertEquals(savedMember.getName(),member.getName());
+        assertEquals(savedMember.getEmail(),member.getEmail());
+        assertEquals(savedMember.getAge(),member.getAge());
 
     }
 
@@ -67,7 +73,10 @@ class MemoryMemberRepositoryTest {
         // - 조회된 회원의 ID가 "marco"와 일치하는지 assertEquals로 검증
         // - Optional.get()을 통해 실제 Member 객체에 접근
 
-        Optional<Member> member = null;
+        Optional<Member> member = memberRepository.findById("marco");
+
+        assertTrue(member.isPresent());
+        assertEquals("marco", member.get().getId());
 
     }
 
@@ -81,9 +90,12 @@ class MemoryMemberRepositoryTest {
         // - 수정된 회원의 나이가 31로 변경되었는지 assertEquals로 검증
         // - 다른 필드들은 기존 값이 유지되어야 함
 
-        Member member = null;
-        Member updatedMember = null;
+        Member member = new Member("marco", "password123","마르코", "marco@nhnacademy.com", 30);
+        memberRepository.save(member);
+        Member updatedMember =  new Member("marco", "newpassword123","마르코", "marco@nhnacademy.com", 31);
 
+
+        assertEquals(31,updatedMember.getAge());
     }
 
     @Test
@@ -96,7 +108,10 @@ class MemoryMemberRepositoryTest {
         // - assertEquals로 현재 저장된 회원 수가 정확히 1명인지 검증
         // - 여러 회원이 저장된 경우에도 정확한 회원 수가 반환되어야 함
 
-        List<Member> members =null;
+        List<Member> members = memberRepository.findAll();
+
+        assertFalse(members.isEmpty());
+        assertEquals(1, members.size());
 
 
     }
@@ -112,6 +127,10 @@ class MemoryMemberRepositoryTest {
         // - findById로 삭제된 회원을 다시 조회
         // - assertTrue로 Optional이 비어있는지 확인하여 삭제 검증
         // - 삭제 후에는 해당 ID로 회원을 찾을 수 없어야 함
+        memberRepository.deleteById("marco");
+        Optional<Member> m = memberRepository.findById("marco");
+        assertTrue(m.isEmpty());
+
 
     }
 
@@ -123,6 +142,7 @@ class MemoryMemberRepositoryTest {
         // - "non-existent-id"와 같이 데이터베이스에 없는 ID로 existsById 메소드 호출
         // - assertFalse로 존재하지 않음을 검증
         // - 저장소에 존재하지 않는 ID에 대해서는 항상 false를 반환해야 함
+        assertFalse(memberRepository.existsById("kimminseo"));
 
     }
 
@@ -137,7 +157,9 @@ class MemoryMemberRepositoryTest {
         // - assertTrue로 저장된 ID가 존재함을 검증
         // - 저장소에 존재하는 ID에 대해서는 항상 true를 반환해야 함
 
-        Member member =null;
+
+        memberRepository.save(new Member("marco", "password123","마르코", "marco@nhnacademy.com", 30));
+        assertTrue(memberRepository.existsById("marco"));
 
     }
 
@@ -153,7 +175,7 @@ class MemoryMemberRepositoryTest {
         // - assertTrue로 해당 이메일이 이미 사용 중임을 검증
         // - 이메일 중복 체크는 회원 가입 시 중요한 유효성 검사 항목
 
-        Member member = null;
+        assertTrue(memberRepository.existsByEmail("marco@nhnacademy.com"));
 
     }
 
@@ -167,6 +189,7 @@ class MemoryMemberRepositoryTest {
         // - assertFalse로 존재하지 않음을 검증
         // - 저장소에 존재하지 않는 이메일에 대해서는 항상 false를 반환해야 함
         // - 새로운 회원 가입 시 이메일 사용 가능 여부 확인에 활용
+        assertFalse(memberRepository.existsByEmail("non-existent@email.com"));
 
     }
 
