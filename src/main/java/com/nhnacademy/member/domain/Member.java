@@ -10,32 +10,42 @@ public class Member {
 
     public Member(String id, String password, String name, String email, int age) {
         //TODO#1-1 Member 생성자 구현
+        if(id == null || id.isEmpty() || password == null || password.isEmpty() || name == null || name.isEmpty()
+        || email == null || email.isEmpty() ||age < 0){
+            throw new IllegalArgumentException();
+        }
+
+        this.id = id;
+        this.password = password;
+        this.name = name;
+        this.email = email;
+        this.age = age;
 
     }
 
     public String getId() {
         //TODO#1-2 id를 반환합니다.
-        return null;
+        return this.id;
     }
 
     public String getPassword() {
         //TODO#1-3 password를 반환합니다.
-        return null;
+        return this.password;
     }
 
     public String getName() {
         //TODO#1-4 이름을 반환합니다.
-        return null;
+        return this.name;
     }
 
     public String getEmail() {
         //TODO#1-5 이메일을 반환합니다.
-        return null;
+        return this.email;
     }
 
     public int getAge() {
         //TODO#1-6 나이를 반환합니다.
-        return 0;
+        return this.age;
     }
 
 }

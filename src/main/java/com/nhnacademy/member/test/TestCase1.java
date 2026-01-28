@@ -29,6 +29,19 @@ public class TestCase1 {
          * Expected Age: 30, Actual Age: 30
          */
 
+        System.out.println("Create Member Test:");
+
+        memberService.createMember(new Member("marco1", "1234","마르코", "marco1@nhnacademy.com", 30));
+        Member m1 = memberService.getMember("marco1");
+        System.out.println("Expected ID: marco1, Actual ID: " + m1.getId());
+        System.out.println("Expected Name: 마르코, Actual Name: " + m1.getName());
+        System.out.println("Expected Email: marco1@nhnacademy.com, Actual Email: " + m1.getEmail());
+        System.out.println("Expected Age: 30, Actual Age: " + m1.getAge());
+
+        System.out.println();
+
+
+
     }
 
     /**
@@ -46,7 +59,18 @@ public class TestCase1 {
          * Member Email: marco1@nhnacademy.com
          * Member Age: 30
          */
+        System.out.println("Get Member Test:");
+        memberService.createMember(new Member("marco1", "1234","마르코", "marco1@nhnacademy.com", 30));
 
+        boolean found = memberService.getMember("marco1") != null;
+        System.out.println("Found member: " + found);
+        Member m1 = memberService.getMember("marco1");
+        System.out.println("Member ID: "+ m1.getId());
+        System.out.println("Member Name: "+ m1.getName());
+        System.out.println("Member Email: "+ m1.getEmail());
+        System.out.println("Member Age: "+ m1.getAge());
+
+        System.out.println();
     }
 
     /**
@@ -63,6 +87,18 @@ public class TestCase1 {
          * Expected Age: 31, Actual Age: 31
          */
 
+        System.out.println("Update Member Test:");
+
+        memberService.createMember(new Member("marco1", "1234","마르코", "marco1@nhnacademy.com", 30));
+        Member m1 = memberService.getMember("marco1");
+        m1 = new Member("marco1", "1234", "마르코2", "marco2@nhnacademy.com", 31);
+        memberService.updateMember(m1);
+
+        System.out.println("Expected Name: 마르코2, Actual Name: " + m1.getName());
+        System.out.println("Expected Email: marco2@nhnacademy.com, Actual Email: " + m1.getEmail());
+        System.out.println("Expected Age: 31, Actual Age: " + m1.getAge());
+
+        System.out.println();
     }
 
     /**
@@ -76,7 +112,19 @@ public class TestCase1 {
          * Delete Member Test:
          * Member successfully deleted: true
          */
+        System.out.println("Delete Member Test:");
+        memberService.createMember(new Member("marco1", "1234","마르코", "marco1@nhnacademy.com", 30));
+        memberService.deleteMember("marco1");
+        boolean delete ;
+        try{
+            memberService.getMember("marco1");
+            delete = false;
+        }catch (Exception e){
+            delete = true;
+        }
+        System.out.println("Member successfully deleted: " + delete);
 
+        System.out.println();
     }
 
     /**
@@ -99,6 +147,31 @@ public class TestCase1 {
          * Member Email: test1@nhnacademy.com
          * Member Age: 25
          */
+        System.out.println("Get All Members Test:");
+
+        memberService.createMember(new Member("test1", "1234","테스트1", "test1@nhnacademy.com", 25));
+        memberService.createMember(new Member("test2", "1234","테스트2", "test2@nhnacademy.com", 30));
+        Member t1 = memberService.getMember("test1");
+        Member t2 = memberService.getMember("test2");
+
+        System.out.println("Number of members: "+memberService.getAllMembers().size());
+//        System.out.println("Member ID: " + t2.getId());
+//        System.out.println("Member Name: "+ t2.getName());
+//        System.out.println("Member Email: "+ t2.getEmail());
+//        System.out.println("Member Age: "+ t2.getAge());
+//        System.out.println("Member ID: " + t1.getId());
+//        System.out.println("Member Name: "+ t1.getName());
+//        System.out.println("Member Email: "+ t1.getEmail());
+//        System.out.println("Member Age: "+ t1.getAge());
+
+        for(Member t : memberService.getAllMembers()){
+            System.out.println("Member ID: " + t.getId());
+            System.out.println("Member Name: "+ t.getName());
+            System.out.println("Member Email: "+ t.getEmail());
+            System.out.println("Member Age: "+ t.getAge());
+        }
+
+
 
     }
 
@@ -107,7 +180,7 @@ public class TestCase1 {
          * TODO#4-0 테스트 메서드가 순서대로 실행됩니다.
          * MemberService 객체를 생성합니다.
          */
-        MemberService memberService =  null;
+        MemberService memberService =  new MemberServiceImpl(new MemoryMemberRepository());
 
         testCreateMember(memberService);
 

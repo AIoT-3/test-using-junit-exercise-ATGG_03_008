@@ -17,7 +17,7 @@ public class MemoryMemberRepository implements MemberRepository {
      * Value: Member 객체
      * TODO#2-1 memberMap 초기화합니다.
      */
-    private final Map<String, Member> memberMap = null;
+    private final Map<String, Member> memberMap = new HashMap<>();
 
 
     /**
@@ -28,8 +28,12 @@ public class MemoryMemberRepository implements MemberRepository {
      */
     @Override
     public Member save(Member member) {
+        if (member == null || member.getId() == null) {
+            throw new IllegalArgumentException();
+        }
         //TODO#2-2 구현
-        return null;
+        memberMap.put(member.getId(), member);
+        return member;
     }
 
     /**
@@ -41,7 +45,7 @@ public class MemoryMemberRepository implements MemberRepository {
     @Override
     public Optional<Member> findById(String id) {
         //TODO#2-3 구현
-        return null;
+        return Optional.ofNullable(memberMap.get(id));
     }
 
     /**
@@ -53,7 +57,15 @@ public class MemoryMemberRepository implements MemberRepository {
     @Override
     public Member update(Member member) {
         //TODO#2-4 구현
-        return null;
+
+        if(member == null || member.getId() == null){
+            throw new IllegalArgumentException();
+        }
+        if(!memberMap.containsKey(member.getId())){
+            throw new IllegalArgumentException();
+        }
+        memberMap.put(member.getId(), member);
+        return member;
     }
 
     /**
@@ -64,7 +76,7 @@ public class MemoryMemberRepository implements MemberRepository {
     @Override
     public void deleteById(String id) {
         //TODO#2-5 구현
-
+        memberMap.remove(id);
     }
 
     /**
@@ -75,7 +87,8 @@ public class MemoryMemberRepository implements MemberRepository {
     @Override
     public List<Member> findAll() {
         //TODO#2-6 구현
-        return null;
+
+        return new ArrayList<>(memberMap.values());
     }
 
     /**
@@ -87,6 +100,11 @@ public class MemoryMemberRepository implements MemberRepository {
     @Override
     public boolean existsByEmail(String email) {
         //TODO#2-7 구현
-        return true;
+        for(Member m : memberMap.values()){
+            if(Objects.equals(m.getEmail(), email)){
+                return true;
+            }
+        }
+        return false;
     }
 }
