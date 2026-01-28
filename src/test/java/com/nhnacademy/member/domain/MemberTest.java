@@ -4,8 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertAll;
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class MemberTest {
 
@@ -27,7 +26,8 @@ public class MemberTest {
          *  age = 30
          */
 
-        member = null;
+        member = new Member("marco","password123","마르코","marco@nhnacademy.com",30);
+
     }
 
     @Test
@@ -49,6 +49,7 @@ public class MemberTest {
          */
 
         //TODO#1-2 member.getId()를 호출 시 "marco" 반환되는지 검증합니다.
+        assertEquals("marco",member.getId());
 
     }
 
@@ -56,28 +57,28 @@ public class MemberTest {
     @DisplayName("회원 비밀번호 조회 성공")
     void getPassword_returnsCorrectPassword() {
         //TODO#1-3 member.getPassword() 호출 시 "password123" 반환되는지 검증합니다.
-
+        assertEquals("password123",member.getPassword());
     }
 
     @Test
     @DisplayName("회원 이름 조회 성공")
     void getName_returnsCorrectName() {
         //TODO#1-4 member.getName() 호출 시 "마르코" 반환되는지 검증합니다.
-
+        assertEquals("마르코",member.getName());
     }
 
     @Test
     @DisplayName("회원 이메일 조회 성공")
     void getEmail_returnsCorrectEmail() {
         //TODO#1-5 member.getEmail() 호출 시 "marco@nhnacademy.com" 반환되는지 검증합니다.
-
+        assertEquals("marco@nhnacademy.com",member.getEmail());
     }
 
     @Test
     @DisplayName("회원 나이 조회 성공")
     void getAge_returnsCorrectAge() {
         //TODO#1-6 member.getAge() 호출 시 30 반환되는지 검증합니다.
-
+        assertEquals(30,member.getAge());
     }
 
     @Test
@@ -97,6 +98,13 @@ public class MemberTest {
          * );
          */
         //TODO#1-7 assertAll를 사용해서 모든 속성을 그룹화하여 한 번에 검증합니다.
-        
+        assertAll(
+                ()-> assertEquals("marco", member.getId()),
+                ()-> assertEquals("password123", member.getPassword()),
+                ()-> assertEquals("마르코", member.getName()),
+                ()-> assertEquals("marco@nhnacademy.com", member.getEmail()),
+                ()-> assertEquals(30, member.getAge())
+
+                );
     }
 }
