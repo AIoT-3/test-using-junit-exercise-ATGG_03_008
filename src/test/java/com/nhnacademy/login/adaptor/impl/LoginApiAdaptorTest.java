@@ -1,10 +1,15 @@
 package com.nhnacademy.login.adaptor.impl;
 
+import com.nhnacademy.login.domain.LoginRequest;
+import com.nhnacademy.login.domain.LoginResponse;
+import com.nhnacademy.login.exception.UnauthorizedException;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 
 class LoginApiAdaptorTest {
@@ -14,7 +19,7 @@ class LoginApiAdaptorTest {
 
     @BeforeAll
     static void setUp() {
-
+        loginApiAdaptor = new LoginApiAdaptor();
     }
 
     //TODO#2-3 로그인 API TEST 코드작성
@@ -26,7 +31,12 @@ class LoginApiAdaptorTest {
     @Test
     @DisplayName("로그인 성공 테스트")
     void doLogin_success() {
+        LoginRequest request = new LoginRequest("nhnacademy", "1234");
 
+        LoginResponse response = new LoginApiAdaptor().doLogin(request);
+
+        assertNotNull(request);
+        log.info("login success response = {}", response);
     }
 
     /**
@@ -36,7 +46,12 @@ class LoginApiAdaptorTest {
     @Test
     @DisplayName("잘못된 인증 정보로 로그인 실패 테스트")
     void doLogin_failureWithInvalidCredentials() {
+        LoginRequest request = new LoginRequest("kimminseo", "1234");
 
+
+        assertThrows(UnauthorizedException.class, () -> {
+            new LoginApiAdaptor().doLogin(request);
+        });
     }
 
     /**
@@ -46,7 +61,11 @@ class LoginApiAdaptorTest {
     @Test
     @DisplayName("빈 인증 정보로 로그인 실패 테스트")
     void doLogin_failureWithEmptyCredentials() {
+        LoginRequest request = new LoginRequest("", "");
 
+        assertThrows(UnauthorizedException.class, () -> {
+            new LoginApiAdaptor().doLogin(request);
+        });
     }
 
     /**
@@ -56,7 +75,11 @@ class LoginApiAdaptorTest {
     @Test
     @DisplayName("null 인증 정보로 로그인 실패 테스트")
     void doLogin_failureWithNullCredentials() {
+        LoginRequest request = new LoginRequest(null, null);
 
+        assertThrows(UnauthorizedException.class, () -> {
+            new LoginApiAdaptor().doLogin(request);
+        });
     }
 
 }

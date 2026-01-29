@@ -29,6 +29,8 @@ public class Member {
         this.email = email;
         this.age = age;
         //TODO#1-2  money, point 을 100_0000 초기화합니다.
+        this.money = 100_0000;
+        this.point = 100_0000;
 
     }
     
@@ -97,16 +99,37 @@ public class Member {
     }
 
     //TODO#1-3 money, point get method를 추가합니다.
+    public int getMoney(){
+        return this.money;
+    }
+
+    public int getPoint(){
+        return this.point;
+    }
 
 
     //TODO#1-4 현금결제 구현
     public void payWithMoney(int amount) {
+        if(amount < 0){
+            throw new IllegalArgumentException();
+        }
+        if(amount > money){
+            throw new IllegalArgumentException();
+        }
 
+        this.money -= amount;
     }
 
     //TODO#1-5 포인트결제 구현
     public void payWithPoint(int amount) {
+        if(amount < 0){
+            throw new IllegalArgumentException();
+        }
+        if(amount > point){
+            throw new IllegalArgumentException();
+        }
 
+        this.point -= amount;
     }
 
 

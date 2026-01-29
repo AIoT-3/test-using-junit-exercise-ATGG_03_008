@@ -112,25 +112,27 @@ public class MemberTest {
     @Test
     @DisplayName("회원 현금 조회 성공")
     void getMoney_returnsCorrectMoney() {
-
+        assertEquals(100_0000, member.getMoney());
     }
 
     @Test
     @DisplayName("회원 포인트 조회 성공")
     void getPoint_returnsCorrectPoint() {
-
+        assertEquals(100_0000, member.getPoint());
     }
     
     
     @Test
     @DisplayName("현금결제")
     void payWithMoney() {
-
+        member.payWithMoney(50_0000);
+        assertEquals(50_0000,member.getMoney());
     }
 
     @Test
     @DisplayName("포인트결제")
     void payWithPoint() {
-
+        member.payWithPoint(50_0000);
+        assertEquals(50_0000,member.getPoint());
     }
 }
